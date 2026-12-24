@@ -40,9 +40,10 @@ export const initialSettingsState: SettingsState = {
     RAMPART: true,
     RANDOM: true,
     TOWER: true,
-    STRONGHOLD: false,
-    CONFLUX: false,
-    COVE: false,
+    STRONGHOLD: true,
+    CONFLUX: true,
+    COVE: true,
+    SG2: true,
   },
 };
 
