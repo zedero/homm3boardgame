@@ -6,6 +6,7 @@ import { Store } from '@ngrx/store';
 import { PlacedTilesComponent } from '@homm3boardgame/placed-tiles';
 import { FooterComponent } from '@homm3boardgame/footer';
 import { TileMapService } from '../../../../domain/state/tile-map/tile-map.service';
+import { EmbedService } from '../../../../domain/embed/embed.service';
 
 @Component({
   selector: 'feature-editor-base',
@@ -21,6 +22,7 @@ export class MapEditorComponent {
   });
   constructor(
     private dataConfigService: DataConfigService,
-    private store: Store
+    private store: Store,
+    embedService: EmbedService
   ) {}
 }

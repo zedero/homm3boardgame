@@ -33,7 +33,7 @@ export class PlacedTilesEffects {
   );
 }
 
-const contentCropOptions = (node: HTMLElement): Options => {
+export const contentCropOptions = (node: HTMLElement): Options => {
   const tiles = Array.from(node.querySelectorAll('.tile'));
   if (tiles.length === 0) {
     return {};

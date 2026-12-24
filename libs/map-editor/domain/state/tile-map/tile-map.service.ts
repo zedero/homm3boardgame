@@ -2,6 +2,7 @@ import { effect, inject, Injectable, signal } from '@angular/core';
 import { BASE_TILE, Tile, TileHexArray } from '../../../util/types/tile';
 import { Grid, TileMapStore } from './tile-map.reducer';
 import { DataConfigService } from '@homm3boardgame/config';
+import { storage } from '../../embed/embed-mode';
 
 const storageKey = 'scenarioCreatorData';
 
@@ -18,11 +19,11 @@ export class TileMapService {
       grid,
       default: tileList,
     };
-    localStorage.setItem(storageKey, JSON.stringify(save));
+    storage.setItem(storageKey, JSON.stringify(save));
   }
 
   loadTileMap() {
-    const data = localStorage.getItem(storageKey);
+    const data = storage.getItem(storageKey);
     if (data) {
       const selectedMap = JSON.parse(data)?.[this.selectedMap()];
       if (selectedMap) {
