@@ -139,6 +139,186 @@
       "image": "assets/map-editor/portraits/rashka.png",
       "desc": "Rashka",
       "faction": "INFERNO"
+    },
+    "ASH": {
+      "image": "assets/map-editor/portraits/ash.png",
+      "desc": "Ash",
+      "faction": "INFERNO"
+    },
+    "ASTRA": {
+      "image": "assets/map-editor/portraits/astra.png",
+      "desc": "Astra",
+      "faction": "COVE"
+    },
+    "CASMETRA": {
+      "image": "assets/map-editor/portraits/casmetra.png",
+      "desc": "Casmetra",
+      "faction": "COVE"
+    },
+    "CASSIOPEIA": {
+      "image": "assets/map-editor/portraits/cassiopeia.png",
+      "desc": "Cassiopeia",
+      "faction": "COVE"
+    },
+    "CIELE": {
+      "image": "assets/map-editor/portraits/ciele.png",
+      "desc": "Ciele",
+      "faction": "CONFLUX"
+    },
+    "CRAG_HACK": {
+      "image": "assets/map-editor/portraits/crag-hack.png",
+      "desc": "Crag Hack",
+      "faction": "STRONGHOLD"
+    },
+    "CYRA": {
+      "image": "assets/map-editor/portraits/cyra.png",
+      "desc": "Cyra",
+      "faction": "TOWER"
+    },
+    "DESSA": {
+      "image": "assets/map-editor/portraits/dessa.png",
+      "desc": "Dessa",
+      "faction": "STRONGHOLD"
+    },
+    "ERDAMON": {
+      "image": "assets/map-editor/portraits/erdamon.png",
+      "desc": "Erdamon",
+      "faction": "CONFLUX"
+    },
+    "GERWULF": {
+      "image": "assets/map-editor/portraits/gerwulf.png",
+      "desc": "Gerwulf",
+      "faction": "FORTRESS"
+    },
+    "GUNDULA": {
+      "image": "assets/map-editor/portraits/gundula.png",
+      "desc": "Gundula",
+      "faction": "STRONGHOLD"
+    },
+    "INGHAM": {
+      "image": "assets/map-editor/portraits/ingham.png",
+      "desc": "Ingham",
+      "faction": "CASTLE"
+    },
+    "IVOR": {
+      "image": "assets/map-editor/portraits/ivor.png",
+      "desc": "Ivor",
+      "faction": "RAMPART"
+    },
+    "JEREMY": {
+      "image": "assets/map-editor/portraits/jeremy.png",
+      "desc": "Jeremy",
+      "faction": "COVE"
+    },
+    "LORELEI": {
+      "image": "assets/map-editor/portraits/lorelei.png",
+      "desc": "Lorelei",
+      "faction": "DUNGEON"
+    },
+    "LUNA": {
+      "image": "assets/map-editor/portraits/luna.png",
+      "desc": "Luna",
+      "faction": "CONFLUX"
+    },
+    "MELODIA": {
+      "image": "assets/map-editor/portraits/melodia.png",
+      "desc": "Melodia",
+      "faction": "RAMPART"
+    },
+    "MERIST": {
+      "image": "assets/map-editor/portraits/merist.png",
+      "desc": "Merist",
+      "faction": "FORTRESS"
+    },
+    "MIRIAM": {
+      "image": "assets/map-editor/portraits/miriam.png",
+      "desc": "Miriam",
+      "faction": "COVE"
+    },
+    "MOANDOR": {
+      "image": "assets/map-editor/portraits/moandor.png",
+      "desc": "Moandor",
+      "faction": "NECROPOLIS"
+    },
+    "MONERE": {
+      "image": "assets/map-editor/portraits/monere.png",
+      "desc": "Monere",
+      "faction": "CONFLUX"
+    },
+    "OCTAVIA": {
+      "image": "assets/map-editor/portraits/octavia.png",
+      "desc": "Octavia",
+      "faction": "INFERNO"
+    },
+    "PASIS": {
+      "image": "assets/map-editor/portraits/pasis.png",
+      "desc": "Pasis",
+      "faction": "CONFLUX"
+    },
+    "SEPHINROTH": {
+      "image": "assets/map-editor/portraits/sephinroth.png",
+      "desc": "Sephinroth",
+      "faction": "DUNGEON"
+    },
+    "SEPTIENNA": {
+      "image": "assets/map-editor/portraits/septienna.png",
+      "desc": "Septienna",
+      "faction": "NECROPOLIS"
+    },
+    "SHIVA": {
+      "image": "assets/map-editor/portraits/shiva.png",
+      "desc": "Shiva",
+      "faction": "STRONGHOLD"
+    },
+    "TARNUM_CASTLE": {
+      "image": "assets/map-editor/portraits/tarnum-castle.png",
+      "desc": "Tarnum (Castle)",
+      "faction": "CASTLE"
+    },
+    "TARNUM_CONFLUX": {
+      "image": "assets/map-editor/portraits/tarnum-conflux.png",
+      "desc": "Tarnum (Conflux)",
+      "faction": "CONFLUX"
+    },
+    "TARNUM_DUNGEON": {
+      "image": "assets/map-editor/portraits/tarnum-dungeon.png",
+      "desc": "Tarnum (Dungeon)",
+      "faction": "DUNGEON"
+    },
+    "TARNUM_FORTRESS": {
+      "image": "assets/map-editor/portraits/tarnum-fortress.png",
+      "desc": "Tarnum (Fortress)",
+      "faction": "FORTRESS"
+    },
+    "TARNUM_RAMPART": {
+      "image": "assets/map-editor/portraits/tarnum-rampart.png",
+      "desc": "Tarnum (Rampart)",
+      "faction": "RAMPART"
+    },
+    "TARNUM_STRONGHOLD": {
+      "image": "assets/map-editor/portraits/tarnum-stronghold.png",
+      "desc": "Tarnum (Stronghold)",
+      "faction": "STRONGHOLD"
+    },
+    "TOROSAR": {
+      "image": "assets/map-editor/portraits/torosar.png",
+      "desc": "Torosar",
+      "faction": "TOWER"
+    },
+    "VALESKA": {
+      "image": "assets/map-editor/portraits/valeska.png",
+      "desc": "Valeska",
+      "faction": "CASTLE"
+    },
+    "YOG": {
+      "image": "assets/map-editor/portraits/yog.png",
+      "desc": "Yog",
+      "faction": "STRONGHOLD"
+    },
+    "ZILARE": {
+      "image": "assets/map-editor/portraits/zilare.png",
+      "desc": "Zilare",
+      "faction": "COVE"
     }
   }
 }
