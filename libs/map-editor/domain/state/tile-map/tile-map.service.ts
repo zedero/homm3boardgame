@@ -1,5 +1,11 @@
 import { effect, inject, Injectable, signal } from '@angular/core';
 import { BASE_TILE, Tile, TileHexArray } from '../../../util/types/tile';
+import {
+  cellId,
+  cellNeighbours,
+  FIELD_BY_SIDE,
+} from '../../../util/hex-grid/hex-grid';
+import { isToken } from '../../../util/tokens/tokens';
 import { Grid, TileMapStore } from './tile-map.reducer';
 import { DataConfigService } from '@homm3boardgame/config';
 import { storage } from '../../embed/embed-mode';
@@ -98,20 +104,18 @@ export class TileMapService {
   generateWalkableCellsList(tileList: Tile[]) {
     const walkableCells = new Set<string>();
 
-    // Cell layout inside one physical tile:
-    //       0   1
-    //     2   3   4
-    //       5   6
-    //
     // Six-value legacy blocked arrays are clockwise, beginning at upper-right.
     // Seven-value Sea/Subterranean arrays are field-index based.
-    const EDGE_CELL_INDEX_BY_SIDE = [1, 4, 6, 5, 2, 0];
-
     tileList.forEach((tile) => {
+      if (isToken(tile)) {
+        walkableCells.add(cellId(tile));
+        return;
+      }
+
       const rawBlocked = this.config.TILES()[tile.tileId]?.blocked ?? [];
       const staticBlockedBySide =
         rawBlocked.length === 7
-          ? EDGE_CELL_INDEX_BY_SIDE.map((cellIndex) => !!rawBlocked[cellIndex])
+          ? FIELD_BY_SIDE.map((cellIndex) => !!rawBlocked[cellIndex])
           : Array.from({ length: 6 }, (_, index) => !!rawBlocked[index]);
 
       const cells = this.getCellNeighbours(tile.row, tile.col);
@@ -119,7 +123,7 @@ export class TileMapService {
 
       cells.forEach((cell: string, worldSideIndex: number) => {
         const localSideIndex = (worldSideIndex + 6 - tile.rotation) % 6;
-        const fieldIndex = EDGE_CELL_INDEX_BY_SIDE[localSideIndex];
+        const fieldIndex = FIELD_BY_SIDE[localSideIndex];
 
         const hasReplacement =
           !!tile.creaturebanks?.[fieldIndex] ||
@@ -199,224 +203,70 @@ export class TileMapService {
     return links;
   }
 
-  getCellNeighbours(row: number, col: number) {
-    const oddr_direction_differences = [
-      // even rows
-      [
-        [0, -1],
-        [+1, 0],
-        [0, +1],
-        [-1, +1],
-        [-1, 0],
-        [-1, -1],
-      ],
-      // odd rows
-      [
-        [+1, -1],
-        [+1, 0],
-        [+1, +1],
-        [0, +1],
-        [-1, 0],
-        [0, -1],
-      ],
-    ];
-
-    const parity = row & 1;
-    const neighbours: any = [];
-    oddr_direction_differences[parity].forEach((nb, index) => {
-      const diff = oddr_direction_differences[parity][index];
-      neighbours.push(row + diff[1] + '.' + (col + diff[0]));
-    });
-    return neighbours;
+  getCellNeighbours(row: number, col: number): string[] {
+    return cellNeighbours({ row, col }).map(cellId);
   }
 
   moveAllUpLeft() {
-    const list = JSON.parse(
-      JSON.stringify(this.signalStore.tileList())
-    ) as Tile[];
-    const lowestTopPos = list.reduce((acc, value) => {
-      if (acc === -1 || value.row < acc) {
-        return value.row;
-      } else {
-        return acc;
-      }
-    }, -1);
-
-    const lowestLeftPos = list.reduce((acc, value) => {
-      if (acc === -1 || value.col < acc) {
-        return value.col;
-      } else {
-        return acc;
-      }
-    }, -1);
-
-    if (lowestTopPos <= 1 || lowestLeftPos <= 2) {
-      return;
-    }
-
-    list.map((tile: any) => {
-      if (!(tile.row & 1)) {
-        tile.col = tile.col - 1;
-      }
-      tile.row = tile.row - 1;
-    });
-
-    this.signalStore.setTileList(list);
+    this.moveAll(-1, -1);
   }
 
   moveAllUpRight() {
-    const list = JSON.parse(
-      JSON.stringify(this.signalStore.tileList())
-    ) as Tile[];
-    const lowestTopPos = list.reduce((acc, value) => {
-      if (acc === -1 || value.row < acc) {
-        return value.row;
-      } else {
-        return acc;
-      }
-    }, -1);
-
-    const HighestRightPos = list.reduce((acc, value) => {
-      if (acc === -1 || value.col > acc) {
-        return value.col;
-      } else {
-        return acc;
-      }
-    }, -1);
-
-    if (
-      lowestTopPos <= 1 ||
-      HighestRightPos >= this.signalStore.grid.rows() - 2
-    ) {
-      // TODO ADD RIGHT MAX CHECK
-      return;
-    }
-
-    list.map((tile: any) => {
-      if (tile.row & 1) {
-        tile.col = tile.col + 1;
-      }
-      tile.row = tile.row - 1;
-    });
-    this.signalStore.setTileList(list);
+    this.moveAll(-1, 1);
   }
 
   moveAllLeft() {
-    const list = JSON.parse(
-      JSON.stringify(this.signalStore.tileList())
-    ) as Tile[];
-    const lowestLeftPos = list.reduce((acc, value) => {
-      if (acc === -1 || value.col < acc) {
-        return value.col;
-      } else {
-        return acc;
-      }
-    }, -1);
-
-    if (lowestLeftPos <= 2) {
-      return;
-    }
-
-    list.map((tile) => {
-      tile.col = tile.col - 1;
-    });
-    this.signalStore.setTileList(list);
+    this.moveAll(0, -1);
   }
 
   moveAllRight() {
-    const list = JSON.parse(
-      JSON.stringify(this.signalStore.tileList())
-    ) as Tile[];
-    const HighestRightPos = list.reduce((acc, value) => {
-      if (acc === -1 || value.col > acc) {
-        return value.col;
-      } else {
-        return acc;
-      }
-    }, -1);
-
-    if (HighestRightPos >= this.signalStore.grid.rows() - 2) {
-      return;
-    }
-
-    list.map((tile) => {
-      tile.col = tile.col + 1;
-    });
-    this.signalStore.setTileList(list);
+    this.moveAll(0, 1);
   }
 
   moveDownLeft() {
-    const list = JSON.parse(
-      JSON.stringify(this.signalStore.tileList())
-    ) as Tile[];
-    const highestTopPos = list.reduce((acc, value) => {
-      if (acc === -1 || value.row > acc) {
-        return value.row;
-      } else {
-        return acc;
-      }
-    }, -1);
-
-    const lowestLeftPos = list.reduce((acc, value) => {
-      if (acc === -1 || value.col < acc) {
-        return value.col;
-      } else {
-        return acc;
-      }
-    }, -1);
-
-    if (
-      highestTopPos >= this.signalStore.grid.columns() - 2 ||
-      lowestLeftPos <= 2
-    ) {
-      // TODO ADD RIGHT MAX CHECK
-      return;
-    }
-
-    list.map((tile: any) => {
-      if (!(tile.row & 1)) {
-        tile.col = tile.col - 1;
-      }
-      tile.row = tile.row + 1;
-    });
-    this.signalStore.setTileList(list);
+    this.moveAll(1, -1);
   }
 
   moveDownRight() {
-    const list = JSON.parse(
-      JSON.stringify(this.signalStore.tileList())
-    ) as Tile[];
-    const highestTopPos = list.reduce((acc, value) => {
-      if (acc === -1 || value.row > acc) {
-        return value.row;
-      } else {
-        return acc;
-      }
-    }, -1);
+    this.moveAll(1, 1);
+  }
 
-    const HighestRightPos = list.reduce((acc, value) => {
-      if (acc === 0 || value.col > acc) {
-        return value.col;
-      } else {
-        return acc;
-      }
-    }, -1);
+  /** Moves the whole map by one hex, unless something would leave the grid. */
+  private moveAll(rowStep: -1 | 0 | 1, side: -1 | 1) {
+    const tileList = this.signalStore.tileList();
+    const { rows, columns } = this.signalStore.grid();
+    const tiles = tileList.filter((tile) => !isToken(tile));
+    const tokens = tileList.filter(isToken);
 
-    if (
-      highestTopPos >= this.signalStore.grid.columns() - 2 ||
-      HighestRightPos >= this.signalStore.grid.rows() - 2
-    ) {
-      // TODO ADD RIGHT MAX CHECK
+    const isBlocked =
+      (rowStep === -1 &&
+        (tiles.some((tile) => tile.row <= 1) ||
+          tokens.some((token) => token.row <= 0))) ||
+      (rowStep === 1 &&
+        (tiles.some((tile) => tile.row >= rows - 2) ||
+          tokens.some((token) => token.row >= rows - 1))) ||
+      (side === -1 &&
+        (tiles.some((tile) => tile.col <= 2) ||
+          tokens.some((token) => token.col <= 0))) ||
+      (side === 1 &&
+        (tiles.some((tile) => tile.col >= columns - 2) ||
+          tokens.some((token) => token.col >= columns - 1)));
+    if (isBlocked) {
       return;
     }
 
-    list.map((tile: any) => {
-      if (tile.row & 1) {
-        tile.col = tile.col + 1;
-      }
-      tile.row = tile.row + 1;
-    });
-    this.signalStore.setTileList(list);
+    this.signalStore.setTileList(
+      tileList.map((tile) => {
+        // A diagonal step only changes the column in every other row.
+        const isOddRow = !!(tile.row & 1);
+        const changesColumn = rowStep === 0 || isOddRow === (side === 1);
+        return {
+          ...tile,
+          row: tile.row + rowStep,
+          col: tile.col + (changesColumn ? side : 0),
+        };
+      })
+    );
   }
 
   constructor() {

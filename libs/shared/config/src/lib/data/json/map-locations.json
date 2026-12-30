@@ -13,62 +13,62 @@
     "monolith-2w-01a": {
       "id": "monolith-2w-01a",
       "img": "assets/map-editor/map-locations/monolith-2w-01a.png",
-      "desc": "Monolith 2W 01A"
+      "desc": "Red 2-way"
     },
     "monolith-2w-01b": {
       "id": "monolith-2w-01b",
       "img": "assets/map-editor/map-locations/monolith-2w-01b.png",
-      "desc": "Monolith 2W 01B"
+      "desc": "Red 2-way"
     },
     "monolith-2w-02a": {
       "id": "monolith-2w-02a",
       "img": "assets/map-editor/map-locations/monolith-2w-02a.png",
-      "desc": "Monolith 2W 02A"
+      "desc": "Green 2-way"
     },
     "monolith-2w-02b": {
       "id": "monolith-2w-02b",
       "img": "assets/map-editor/map-locations/monolith-2w-02b.png",
-      "desc": "Monolith 2W 02B"
+      "desc": "Green 2-way"
     },
     "monolith-2w-03a": {
       "id": "monolith-2w-03a",
       "img": "assets/map-editor/map-locations/monolith-2w-03a.png",
-      "desc": "Monolith 2W 03A"
+      "desc": "Purple 2-way"
     },
     "monolith-2w-03b": {
       "id": "monolith-2w-03b",
       "img": "assets/map-editor/map-locations/monolith-2w-03b.png",
-      "desc": "Monolith 2W 03B"
+      "desc": "Purple 2-way"
     },
     "monolith-1w-01-in": {
       "id": "monolith-1w-01-in",
       "img": "assets/map-editor/map-locations/monolith-1w-01-in.png",
-      "desc": "Monolith 1W 01 Entrance"
+      "desc": "Yellow entrance"
     },
     "monolith-1w-01-out": {
       "id": "monolith-1w-01-out",
       "img": "assets/map-editor/map-locations/monolith-1w-01-out.png",
-      "desc": "Monolith 1W 01 Exit"
+      "desc": "Yellow exit"
     },
     "monolith-1w-02-in": {
       "id": "monolith-1w-02-in",
       "img": "assets/map-editor/map-locations/monolith-1w-02-in.png",
-      "desc": "Monolith 1W 02 Entrance"
+      "desc": "Red entrance"
     },
     "monolith-1w-02-out": {
       "id": "monolith-1w-02-out",
       "img": "assets/map-editor/map-locations/monolith-1w-02-out.png",
-      "desc": "Monolith 1W 02 Exit"
+      "desc": "Red exit"
     },
     "monolith-1w-03-in": {
       "id": "monolith-1w-03-in",
       "img": "assets/map-editor/map-locations/monolith-1w-03-in.png",
-      "desc": "Monolith 1W 03 Entrance"
+      "desc": "Blue entrance"
     },
     "monolith-1w-03-out": {
       "id": "monolith-1w-03-out",
       "img": "assets/map-editor/map-locations/monolith-1w-03-out.png",
-      "desc": "Monolith 1W 03 Exit"
+      "desc": "Blue exit"
     },
     "whirlpool-plus1": {
       "id": "whirlpool-plus1",
@@ -84,6 +84,11 @@
       "id": "whirlpool-minus1",
       "img": "assets/map-editor/map-locations/whirlpool-minus1.png",
       "desc": "Whirlpool -1"
+    },
+    "whirlpool-random": {
+      "id": "whirlpool-random",
+      "img": "assets/map-editor/map-locations/whirlpool-random.png",
+      "desc": "Whirlpool Random"
     }
   }
 }

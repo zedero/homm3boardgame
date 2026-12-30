@@ -9,6 +9,11 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BASE_TILE, Tile } from '../../../../../util/types/tile';
+import {
+  cellId,
+  cellPosition,
+  fieldCell,
+} from '../../../../../util/hex-grid/hex-grid';
 import { DataConfigService } from '@homm3boardgame/config';
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
 import { CubeComponent } from '../../../../../ui/cube/cube.component';
@@ -82,6 +87,30 @@ export class TileComponent implements OnInit {
 
   protected factionBorder: Signal<string> = computed(() => {
     return this.canHaveFactionBorder() ? this.tileData().faction : '';
+  });
+
+  /**
+   * Where the controls go when a token or gate covers their usual place: the position of
+   * the first hex of the tile that is free. Null when they are not covered.
+   */
+  protected compactControls = computed(() => {
+    const tile = this.tileData();
+    const covered = this.signalStore.pieceCells();
+    const isFree = (field: number) =>
+      !covered.has(cellId(fieldCell(tile, field)));
+
+    if ([0, 1, 2, 3, 4].every(isFree)) {
+      return null;
+    }
+    const field = [3, 6, 5, 4, 2, 1, 0].find(isFree) ?? 3;
+    const corner = cellPosition(tile);
+    const position = cellPosition(fieldCell(tile, field));
+    return { x: position.x - corner.x, y: position.y - corner.y };
+  });
+
+  protected controlsOffset = computed(() => {
+    const offset = this.compactControls();
+    return offset ? `${offset.x}px ${offset.y}px` : null;
   });
 
   ngOnInit() {

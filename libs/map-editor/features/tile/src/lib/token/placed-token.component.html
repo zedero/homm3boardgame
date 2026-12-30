@@ -1,0 +1,4 @@
+<div class="token" cdkDrag [cdkDragFreeDragPosition]="position()" (cdkDragEnded)="drop($event)">
+  <app-token [token]="token()"></app-token>
+  <feature-piece-controls [cells]="[token()]" (turn)="turn()" (delete)="delete()"></feature-piece-controls>
+</div>

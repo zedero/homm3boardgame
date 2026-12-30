@@ -1,0 +1,26 @@
+@if (placement.isActive()) {
+  <div class="pointer-area"
+       [style.width.px]="size().width"
+       [style.height.px]="size().height"
+       (pointerdown)="onMapPointer($event)"
+       (pointermove)="onMapPointer($event)"
+       (click)="onMapClick($event)"></div>
+
+  @for (hex of hexes(); track $index) {
+    <div class="hex" [class.misfit]="!placement.preview()?.fits" [style.left.px]="hex.x" [style.top.px]="hex.y">
+      <app-map-location [id]="hex.id" [rotation]="hex.rotation"></app-map-location>
+    </div>
+  }
+
+  <div class="banner">
+    <span aria-live="polite">
+      @if (placement.preview()?.fits === false) {
+        The gate does not fit here. It connects two tiles, on a free field of each.
+      } @else {
+        <span class="for-mouse">Click where two tiles meet to place the Subterranean Gate. Right-click or Esc cancels.</span>
+        <span class="for-touch">Tap where two tiles meet to show the Subterranean Gate, then tap the gate to place it.</span>
+      }
+    </span>
+    <button type="button" (click)="placement.cancel()"><i class="fa-solid fa-xmark"></i> Cancel</button>
+  </div>
+}

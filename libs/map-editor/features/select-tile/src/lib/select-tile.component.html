@@ -1,24 +1,46 @@
 <homm-dialog (closeDialog)="close()" title="Select tile">
     <div sub-header>
-      <div class="filter" [formGroup]="sets">
-        <span class="formTitle">Expansions:</span>
-        @for (filter of expansionsFilter; track filter) {
-          <mat-checkbox (change)="saveFilterOptions(filter.name, $event)" [checked]="expansionsFilterSettings()[filter.name]">{{filter.desc}}</mat-checkbox>
-        }
+      <div class="tabs">
+        <button type="button" [class.active]="tab() === 'tiles'" [attr.aria-pressed]="tab() === 'tiles'" (click)="tab.set('tiles')">Tiles</button>
+        <button type="button" [class.active]="tab() === 'tokens'" [attr.aria-pressed]="tab() === 'tokens'" (click)="tab.set('tokens')">Single Hexes</button>
       </div>
+      @if (tab() === 'tiles') {
+        <div class="filter" [formGroup]="sets">
+          <span class="formTitle">Expansions:</span>
+          @for (filter of expansionsFilter; track filter) {
+            <mat-checkbox (change)="saveFilterOptions(filter.name, $event)" [checked]="expansionsFilterSettings()[filter.name]">{{filter.desc}}</mat-checkbox>
+          }
+        </div>
+      }
     </div>
 <!--  content-->
-    <div>
-      @for(group of enumToList(this.GROUP); track group;){
-        <div class="tileContainer" *ngIf="getGroup(tilesConfiguration, GROUP[group]).length">
-            <div class="title">{{config.GROUP_DESC()[group]}} <span class="tilesLeft">{{getLeft(group).current + '/' +  getLeft(group).total}}</span></div>
-            @for(tile of getGroup(tilesConfiguration, GROUP[group]); track tile;){
-              <div class="mini-tile">
-                <img src="{{tile.img}}" alt="{{tile.desc}}">
-                <button (click)="selectTile(tile.id)">Add {{tile.desc}}</button>
+    @if (tab() === 'tiles') {
+      <div>
+        @for(group of enumToList(this.GROUP); track group;){
+          <div class="tileContainer" *ngIf="getGroup(tilesConfiguration, GROUP[group]).length">
+              <div class="title">{{config.GROUP_DESC()[group]}} <span class="tilesLeft">{{getLeft(group).current + '/' +  getLeft(group).total}}</span></div>
+              @for(tile of getGroup(tilesConfiguration, GROUP[group]); track tile;){
+                <div class="mini-tile">
+                  <img src="{{tile.img}}" alt="{{tile.desc}}">
+                  <button (click)="selectTile(tile.id)">Add {{tile.desc}}</button>
+                </div>
+              }
+            </div>
+        }
+      </div>
+    } @else {
+      <div>
+        @for (group of tokenGroups; track group.title) {
+          <div class="tileContainer">
+            <div class="title">{{group.title}}</div>
+            @for (option of group.options; track option.desc) {
+              <div class="mini-tile token">
+                <app-token [token]="option.preview"></app-token>
+                <button (click)="selectToken(option.content)">Add {{option.desc}}</button>
               </div>
             }
           </div>
-      }
-    </div>
+        }
+      </div>
+    }
 </homm-dialog>

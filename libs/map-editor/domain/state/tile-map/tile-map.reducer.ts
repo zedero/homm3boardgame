@@ -2,6 +2,13 @@ import { createReducer, Action } from '@ngrx/store';
 
 import { BASE_TILE, Tile } from '../../../util/types/tile';
 import { generateGuid } from '../../../util/guid/guid';
+import { Cell, cellId } from '../../../util/hex-grid/hex-grid';
+import { findGates, gateCells, moveTile } from '../../../util/gates/gates';
+import {
+  createToken,
+  isToken,
+  TokenContent,
+} from '../../../util/tokens/tokens';
 import {
   patchState,
   signalStore,
@@ -101,6 +108,18 @@ export const TileMapStore = signalStore(
       // move connected over to here
       return store.tileList().length;
     }),
+    /** The Subterranean Gates that are whole. */
+    gates: computed(() => findGates(store.tileList())),
+  })),
+  withComputed((store) => ({
+    /** The cells where a token or a whole gate lies on top of the tiles. */
+    pieceCells: computed(
+      () =>
+        new Set([
+          ...store.tileList().filter(isToken).map(cellId),
+          ...store.gates().flatMap(gateCells).map(cellId),
+        ])
+    ),
   })),
   // patch state methods
   withMethods((store) => ({
@@ -116,17 +135,34 @@ export const TileMapStore = signalStore(
         tileList: [...state.tileList, tile],
       }));
     },
+    addToken: (content: TokenContent, cell: Cell) => {
+      const token = createToken(content, cell, generateGuid());
+      patchState(store, (state) => ({
+        tileList: [...state.tileList, token],
+      }));
+    },
     deleteTile: (id: string) => {
       patchState(store, (state) => ({
         tileList: state.tileList.filter((tile) => tile.id !== id),
       }));
     },
     updateTile: (updatedTile: Tile) => {
-      patchState(store, (state) => ({
-        tileList: state.tileList.map((tile) =>
-          tile.id === updatedTile.id ? { ...tile, ...updatedTile } : tile
-        ),
-      }));
+      patchState(store, (state) => {
+        const old = state.tileList.find((tile) => tile.id === updatedTile.id);
+        if (!old) {
+          return state;
+        }
+        const tile = { ...old, ...updatedTile };
+        const isMoved =
+          tile.row !== old.row ||
+          tile.col !== old.col ||
+          tile.rotation !== old.rotation;
+        return {
+          tileList: isMoved
+            ? moveTile(state.tileList, tile)
+            : state.tileList.map((other) => (other === old ? tile : other)),
+        };
+      });
     },
     setTileList: (tileList: Tile[]) => {
       patchState(store, () => ({

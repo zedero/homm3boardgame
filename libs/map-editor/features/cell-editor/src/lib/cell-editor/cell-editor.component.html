@@ -1,5 +1,11 @@
-<div class="container">
-  <homm-checkbox (checkedChange)="setBlockedState($event)" [checked]="blockedHex()" label="block hex"></homm-checkbox>
+@if(selectedFieldReplacement()) {
+  <button type="button"
+          class="replacement-rotate"
+          (click)="rotateFieldReplacement()"
+          aria-label="Rotate field replacement by 60°">↻</button>
+}
+<div class="container" [class.has-replacement]="selectedFieldReplacement()">
+  <homm-checkbox (checkedChange)="setBlockedState($event)" [checked]="blockedHex()" label="blocked"></homm-checkbox>
   <select name="hero" #hero (change)="selectHero(hero.value)" [(ngModel)]="selectedHero">
     <option class="first" [value]="''">- No Hero -</option>
     <optgroup label="{{getFactionDesc(faction)}}" *ngFor="let faction of factions()">
@@ -13,21 +19,18 @@
     }
   </select>
 <!-- Single field replacement: Creature Banks + Wave 2 map locations -->
-  <div class="field-replacement-row">
-    <select name="fieldReplacement" #fieldReplacement
-            (change)="selectFieldReplacement(fieldReplacement.value)"
-            [(ngModel)]="selectedFieldReplacement">
-      @for(replacement of fieldReplacements(); track replacement.value) {
-        <option [value]="replacement.value">{{ replacement.name }}</option>
-      }
-    </select>
-    @if(selectedFieldReplacement()) {
-      <button type="button"
-      class="replacement-rotate"
-      (click)="rotateFieldReplacement()"
-      title="Rotate field replacement by 60°">↻</button>
+  <select name="fieldReplacement" #fieldReplacement
+          (change)="selectFieldReplacement(fieldReplacement.value)"
+          [(ngModel)]="selectedFieldReplacement">
+    <option value="">- No Field Replacement -</option>
+    @for(group of fieldReplacements(); track group.title) {
+      <optgroup [label]="group.title">
+        @for(option of group.options; track option.value) {
+          <option [value]="option.value">{{ option.name }}</option>
+        }
+      </optgroup>
     }
-  </div>
+  </select>
 </div>
 <app-cube [id]="selectedCube()"></app-cube>
 <app-portrait [id]="selectedHero()"></app-portrait>

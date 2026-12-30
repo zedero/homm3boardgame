@@ -1,0 +1,14 @@
+:host {
+  display: block;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  // above the tiles
+  z-index: 2;
+  pointer-events: none;
+}
+
+.token {
+  position: absolute;
+}

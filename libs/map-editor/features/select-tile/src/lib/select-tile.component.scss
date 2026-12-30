@@ -62,6 +62,35 @@ $color-horizon: #2b4289;
   }
 }
 
+.mini-tile.token {
+  width: 86px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 6px 0;
+
+  button {
+    padding: 4px 12px;
+    background: transparent;
+    color: var(--primary);
+    cursor: pointer;
+    font-family: "Times New Roman", serif;
+    font-size: 16px;
+    opacity: .7;
+
+    border: 2px solid $color-default;
+    border-top-color: $color-vertical;
+    border-left-color: $color-horizon;
+
+    &.active {
+      background-color: #01274B;
+      opacity: 1;
+    }
+  }
+}
+
 .tileContainer {
   display: flex;
   flex-wrap: wrap;

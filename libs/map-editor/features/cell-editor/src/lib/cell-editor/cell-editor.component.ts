@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TileHexArray, Tile } from '../../../../../util/types/tile';
+import { isUnlisted, uprightRotation } from '../../../../../util/tokens/tokens';
 import { DataConfigService } from '@homm3boardgame/config';
 import { CubeComponent } from '../../../../../ui/cube/cube.component';
 import { PortraitComponent } from '../../../../../ui/portrait/portrait.component';
@@ -68,16 +69,15 @@ export class CellEditorComponent implements OnInit, OnDestroy {
     { value: '11', name: 'Cove cube' },
   ]);
 
-  fieldReplacements: WritableSignal<any[]> = signal([
-    { value: '', name: '- No Field Replacement -' },
-  ]);
+  fieldReplacements = signal<
+    { title: string; options: { value: string; name: string }[] }[]
+  >([]);
   selectedFieldReplacement: WritableSignal<string> = signal('');
   selectedFieldReplacementRotation: WritableSignal<number> = signal(0);
 
   constructor() {
     this.factions.set(Object.keys(this.configService.FACTIONS()));
     this.createHeroesSelect();
-    this.createFieldReplacementSelect();
     this.blockedHex = computed(() => {
       return (
         this.signalStore.selectTileByGuid(this.tileGuid())?.blockedHex?.[
@@ -97,6 +97,7 @@ export class CellEditorComponent implements OnInit, OnDestroy {
     this.selectedFieldReplacement.set(
       cb ? `cb:${cb}` : location ? `location:${location}` : ''
     );
+    this.createFieldReplacementSelect();
     this.selectedFieldReplacementRotation.set(
       this.tileData().fieldReplacementRotations?.[this.index()] ?? 0
     );
@@ -127,30 +128,40 @@ export class CellEditorComponent implements OnInit, OnDestroy {
     this.heroes.set(heroes);
   }
 
-  createFieldReplacementSelect() {
+  private createFieldReplacementSelect() {
     const banks = Object.entries(this.configService.CREATURE_BANKS()).map(
-      ([key, val]: any) => {
-        return {
-          value: `cb:${key}`,
-          name: `[CB] ${val.desc}`,
-        };
-      }
+      ([key, { desc }]: any) => ({ value: `cb:${key}`, name: desc })
     );
-
-    const locations = Object.entries(this.configService.MAP_LOCATIONS()).map(
-      ([key, val]: any) => {
-        return {
+    const locations = (prefix: string) =>
+      Object.entries(this.configService.MAP_LOCATIONS())
+        .filter(
+          ([key]) =>
+            key.startsWith(prefix) &&
+            (!isUnlisted(key) ||
+              `location:${key}` === this.selectedFieldReplacement())
+        )
+        .map(([key, { desc }]: any) => ({
           value: `location:${key}`,
-          name: `[Map] ${val.desc}`,
-        };
-      }
-    );
+          name: desc as string,
+        }));
 
-    this.fieldReplacements.set([
-      { value: '', name: '- No Field Replacement -' },
-      ...banks,
-      ...locations,
-    ]);
+    this.fieldReplacements.set(
+      [
+        { title: 'Creature Banks', options: banks },
+        { title: 'Monoliths', options: locations('monolith-') },
+        {
+          title: 'Whirlpools',
+          options: locations('whirlpool-').map(({ value, name }) => ({
+            value,
+            name: name.replace('Whirlpool ', ''),
+          })),
+        },
+        {
+          title: 'Subterranean Gate',
+          options: locations('subterranean-gate-'),
+        },
+      ].filter(({ options }) => options.length > 0)
+    );
   }
 
   selectCube(_cube: string) {
@@ -186,6 +197,7 @@ export class CellEditorComponent implements OnInit, OnDestroy {
     const mapLocation = value.startsWith('location:')
       ? value.substring('location:'.length)
       : '';
+    const rotation = uprightRotation(mapLocation);
 
     this.signalStore.updateTile({
       ...tile,
@@ -203,21 +215,21 @@ export class CellEditorComponent implements OnInit, OnDestroy {
       }) as TileHexArray<string>,
       fieldReplacementRotations: tile.fieldReplacementRotations.map((r, i) => {
         if (i === this.index()) {
-          return 0;
+          return rotation;
         }
         return r;
       }) as TileHexArray<number>,
       blockedHex: value
-        ? tile.blockedHex.map((h, i) => {
+        ? (tile.blockedHex.map((h, i) => {
             if (i === this.index()) {
               return false;
             }
             return h;
-          }) as TileHexArray<boolean>
+          }) as TileHexArray<boolean>)
         : tile.blockedHex,
     });
 
-    this.selectedFieldReplacementRotation.set(0);
+    this.selectedFieldReplacementRotation.set(rotation);
   }
 
   rotateFieldReplacement() {
@@ -253,28 +265,28 @@ export class CellEditorComponent implements OnInit, OnDestroy {
         return h;
       }) as TileHexArray<boolean>,
       creaturebanks: state
-        ? tile.creaturebanks.map((h, i) => {
+        ? (tile.creaturebanks.map((h, i) => {
             if (i === this.index()) {
               return '';
             }
             return h;
-          }) as TileHexArray<string>
+          }) as TileHexArray<string>)
         : tile.creaturebanks,
       mapLocations: state
-        ? tile.mapLocations.map((h, i) => {
+        ? (tile.mapLocations.map((h, i) => {
             if (i === this.index()) {
               return '';
             }
             return h;
-          }) as TileHexArray<string>
+          }) as TileHexArray<string>)
         : tile.mapLocations,
       fieldReplacementRotations: state
-        ? tile.fieldReplacementRotations.map((r, i) => {
+        ? (tile.fieldReplacementRotations.map((r, i) => {
             if (i === this.index()) {
               return 0;
             }
             return r;
-          }) as TileHexArray<number>
+          }) as TileHexArray<number>)
         : tile.fieldReplacementRotations,
     });
 

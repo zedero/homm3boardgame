@@ -1,0 +1,88 @@
+:host {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  // above the map, below the footer
+  z-index: 50;
+}
+
+// Takes all clicks on the map. It scrolls with the map, which a fixed element
+// would prevent.
+.pointer-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+}
+
+.hex {
+  position: absolute;
+  width: 86px;
+  height: 100px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  pointer-events: none;
+
+  app-map-location {
+    position: absolute;
+    top: -25px;
+    left: -32px;
+    transform: scale(calc(100 / 150));
+  }
+
+  &.misfit {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: rgba(220, 0, 0, 0.65);
+    }
+  }
+}
+
+.banner {
+  position: fixed;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 20px);
+  // The fields behind the text can be clicked.
+  pointer-events: none;
+  padding: 6px 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background-color: #01274b;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-family: 'Times New Roman', serif;
+  font-size: 16px;
+
+  button {
+    padding: 3px 10px;
+    white-space: nowrap;
+    pointer-events: all;
+    background-color: #2b4289;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+.for-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .for-mouse {
+    display: none;
+  }
+
+  .for-touch {
+    display: inline;
+  }
+}

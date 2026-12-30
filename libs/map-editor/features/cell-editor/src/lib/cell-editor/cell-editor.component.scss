@@ -10,13 +10,34 @@
   width: 100%;
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
   position: absolute;
-  padding: 15px 10px 5px 10px;
+  padding: 11px 10px 0;
   z-index: 10;
   opacity: 0.4;
   transition: opacity 0.3s;
 
   &:hover {
     opacity: 1;
+  }
+}
+
+homm-checkbox {
+  display: flex;
+  justify-content: center;
+  height: 28px;
+  overflow: hidden;
+  white-space: nowrap;
+
+  // The checkbox is 40px high and wide by default.
+  ::ng-deep {
+    .mdc-form-field {
+      height: 28px;
+      margin-left: -7px;
+    }
+
+    .mdc-form-field > label {
+      margin-left: -12px !important;
+      font-size: 1.3rem;
+    }
   }
 }
 
@@ -27,9 +48,17 @@ app-cube {
 }
 
 select {
+  display: block;
   box-sizing: border-box;
   width: 100%;
-  padding: 3px;
+  height: 27px;
+  padding: 0 3px;
+
+  // The hex gets narrower here.
+  &[name='fieldReplacement'] {
+    width: 101px;
+    margin: 0 auto;
+  }
 }
 
 app-portrait {
@@ -42,29 +71,37 @@ app-portrait {
 }
 
 
-.field-replacement-row {
-  display: flex;
-  width: 100%;
-  gap: 2px;
+// The upper two selects make room for the rotate button. The full width of the
+// hex is only available next to them.
+.has-replacement select:not([name='fieldReplacement']) {
+  width: 95px;
+  margin-left: -6px;
+}
 
-  select {
-    flex: 1 1 auto;
-    min-width: 0;
-    width: auto;
-  }
+.replacement-rotate {
+  box-sizing: border-box;
+  position: absolute;
+  top: 39px;
+  left: 101px;
+  z-index: 11;
+  width: 25px;
+  height: 54px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--primary);
+  background-color: #2b4289;
+  border: 1px solid var(--primary);
+  cursor: pointer;
+}
 
-  .replacement-rotate {
-    box-sizing: border-box;
-    flex: 0 0 30px;
-    width: 30px;
-    padding: 0;
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
+// Shows what is being rotated.
+.replacement-rotate:hover ~ *,
+.replacement-rotate:focus-visible ~ * {
+  opacity: 0.1;
+}
 
-    &:disabled {
-      cursor: default;
-      opacity: 0.35;
-    }
-  }
+app-cube,
+app-portrait {
+  transition: opacity 0.3s;
 }

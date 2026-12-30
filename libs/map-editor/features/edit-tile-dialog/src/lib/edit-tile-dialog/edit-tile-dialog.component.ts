@@ -13,15 +13,18 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { DataConfigService } from '@homm3boardgame/config';
 import { Tile } from '../../../../../util/types/tile';
 import { CellEditorComponent } from '@homm3boardgame/cell-editor';
-import { DialogComponent } from '@homm3boardgame/shared/ui';
+import { ButtonComponent, DialogComponent } from '@homm3boardgame/shared/ui';
 import { FormsModule } from '@angular/forms';
 import { CheckboxComponent } from '../../../../../../shared/ui/src/lib/ui/components/checkbox/checkbox.component';
+import { GatePlacementService } from '../../../../../domain/services/gate-placement/gate-placement.service';
 import { TileMapStore } from '../../../../../domain/state/tile-map/tile-map.reducer';
+import { gateFromTile } from '../../../../../util/gates/gates';
 import { TileComponent } from '@homm3boardgame/tile';
 
 @Component({
   selector: 'feature-edit-tile-dialog',
   imports: [
+    ButtonComponent,
     CommonModule,
     CellEditorComponent,
     DialogComponent,
@@ -35,6 +38,7 @@ import { TileComponent } from '@homm3boardgame/tile';
 export class EditTileDialogComponent implements OnInit {
   private configService = inject(DataConfigService);
   private signalStore = inject(TileMapStore);
+  private gatePlacement = inject(GatePlacementService);
   protected image: Signal<string>;
   protected desc: Signal<string>;
   protected suggestedPlacement: Signal<number>;
@@ -101,6 +105,18 @@ export class EditTileDialogComponent implements OnInit {
       ...tile,
       faction: event,
     });
+  }
+
+  protected gate = computed(() =>
+    gateFromTile(this.signalStore.tileList(), this.data.id)
+  );
+
+  protected placeGate() {
+    const gate = this.gate();
+    if (gate) {
+      this.close();
+      this.gatePlacement.startNew(gate);
+    }
   }
 
   close(): void {
