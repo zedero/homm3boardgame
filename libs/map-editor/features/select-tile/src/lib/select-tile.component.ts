@@ -22,6 +22,9 @@ import { selectFilterSettings } from '../../../../domain/state/settings/settings
 import { domainSettingsEventActions } from '../../../../domain/state/settings/settings.actions';
 import { TileMapStore } from '../../../../domain/state/tile-map/tile-map.reducer';
 
+// The random banks stand on a row of their own.
+const FIRST_RANDOM_BANK = 'R1';
+
 @Component({
   selector: 'lib-select-tile',
   imports: [
@@ -330,6 +333,7 @@ export class SelectTileComponent {
       content,
       desc,
       preview: createToken(content, { row: 0, col: 0 }, ''),
+      startsRow: content.id === FIRST_RANDOM_BANK,
     });
     const locations = (prefix: string) =>
       Object.values<{ id: string; desc: string }>(this.config.MAP_LOCATIONS())

@@ -34,6 +34,9 @@
           <div class="tileContainer">
             <div class="title">{{group.title}}</div>
             @for (option of group.options; track option.desc) {
+              @if (option.startsRow) {
+                <div class="row-break"></div>
+              }
               <div class="mini-tile token">
                 <app-token [token]="option.preview"></app-token>
                 <button (click)="selectToken(option.content)">Add {{option.desc}}</button>
