@@ -1,5 +1,12 @@
 <div id="placedTiles" [style.height]="containerHeight$()" [style.width]="containerWidth$()">
-  @for (tile of signalStore.tileList(); track tile) {
-    <feature-tile [tileGuid]="tile.id"></feature-tile>
+  @for (tile of signalStore.tileList(); track trackTile(tile)) {
+    @if (isToken(tile)) {
+      <feature-placed-token [token]="tile"></feature-placed-token>
+    } @else {
+      <feature-tile [tileGuid]="tile.id"></feature-tile>
+    }
+  }
+  @for (gate of signalStore.gates(); track cellId(gate)) {
+    <feature-placed-gate [gate]="gate"></feature-placed-gate>
   }
 </div>

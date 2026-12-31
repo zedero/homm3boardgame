@@ -1,4 +1,10 @@
-import { Component, inject, Inject } from '@angular/core';
+import {
+  Component,
+  inject,
+  Inject,
+  signal,
+  WritableSignal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
@@ -6,13 +12,28 @@ import { DataConfigService } from '@homm3boardgame/config';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { Store } from '@ngrx/store';
 import { DialogComponent } from '@homm3boardgame/shared/ui';
+import { TokenComponent } from '../../../../ui/token/token.component';
+import {
+  createToken,
+  TokenContent,
+  isUnlisted,
+} from '../../../../util/tokens/tokens';
 import { selectFilterSettings } from '../../../../domain/state/settings/settings.selectors';
 import { domainSettingsEventActions } from '../../../../domain/state/settings/settings.actions';
 import { TileMapStore } from '../../../../domain/state/tile-map/tile-map.reducer';
 
+// The random banks stand on a row of their own.
+const FIRST_RANDOM_BANK = 'R1';
+
 @Component({
   selector: 'lib-select-tile',
-  imports: [CommonModule, ReactiveFormsModule, MatCheckbox, DialogComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatCheckbox,
+    DialogComponent,
+    TokenComponent,
+  ],
   templateUrl: './select-tile.component.html',
   styleUrl: './select-tile.component.scss',
 })
@@ -26,6 +47,8 @@ export class SelectTileComponent {
   public placedFilter;
   public tilesLeft: any;
   public expansionsFilterSettings;
+  protected tab: WritableSignal<'tiles' | 'tokens'> = signal('tiles');
+  protected tokenGroups;
 
   constructor(
     public dialogRef: MatDialogRef<SelectTileComponent>,
@@ -45,6 +68,7 @@ export class SelectTileComponent {
     this.EXPANSION = config.EXPANSION();
     this.tilesConfiguration = Object.values(this.config.TILES());
     this.placedFilter = this.getPlacedTiles();
+    this.tokenGroups = this.createTokenGroups();
 
     this.expansionsFilterSettings =
       this.store.selectSignal(selectFilterSettings);
@@ -168,7 +192,9 @@ export class SelectTileComponent {
       if (this.config.GROUP()[groupId] === this.config.GROUP()['CENTER']) {
         totals.CENTER--;
       }
-      if (this.config.GROUP()[groupId] === this.config.GROUP()['SUBTERRANEAN']) {
+      if (
+        this.config.GROUP()[groupId] === this.config.GROUP()['SUBTERRANEAN']
+      ) {
         totals.SUBTERRANEAN--;
       }
       if (this.config.GROUP()[groupId] === this.config.GROUP()['RANDOM']) {
@@ -298,6 +324,38 @@ export class SelectTileComponent {
       row: this.data.row,
       column: this.data.column,
       tileId: id,
+    });
+    this.close();
+  }
+
+  private createTokenGroups() {
+    const toOption = (content: TokenContent, desc: string) => ({
+      content,
+      desc,
+      preview: createToken(content, { row: 0, col: 0 }, ''),
+      startsRow: content.id === FIRST_RANDOM_BANK,
+    });
+    const locations = (prefix: string) =>
+      Object.values<{ id: string; desc: string }>(this.config.MAP_LOCATIONS())
+        .filter(({ id }) => id.startsWith(prefix) && !isUnlisted(id))
+        .map(({ id, desc }) => toOption({ kind: 'map-location', id }, desc));
+
+    return [
+      {
+        title: 'Creature Banks',
+        options: Object.values<{ id: string; desc: string }>(
+          this.config.CREATURE_BANKS()
+        ).map(({ id, desc }) => toOption({ kind: 'creature-bank', id }, desc)),
+      },
+      { title: 'Monoliths', options: locations('monolith-') },
+      { title: 'Whirlpools', options: locations('whirlpool-') },
+    ];
+  }
+
+  selectToken(content: TokenContent) {
+    this.signalStore.addToken(content, {
+      row: this.data.row,
+      col: this.data.column,
     });
     this.close();
   }

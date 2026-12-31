@@ -1,3 +1,10 @@
+// The seven hexes. It looks the same at every rotation.
+$tile-outline: polygon(
+  86px 0, 129px 25px, 172px 0, 215px 25px, 215px 74px, 258px 99px,
+  258px 149px, 215px 174px, 215px 223px, 172px 248px, 129px 223px,
+  86px 248px, 43px 223px, 43px 174px, 0 149px, 0 99px, 43px 74px, 43px 25px
+);
+
 :host {
   display: block;
 
@@ -11,6 +18,13 @@
 .tile {
   position: absolute;
   overflow: hidden;
+
+  // The tile image is slightly larger than the outline. Without this, its light
+  // edge would show around the border. It also cuts off the outer half of the
+  // border's stroke.
+  &.has-border {
+    clip-path: $tile-outline;
+  }
 
   img {
     width: 258px;
@@ -29,10 +43,9 @@
   top: 0;
   width: 100%;
   height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   pointer-events: all;
+  // Leaves the cells next to the empty corners of the tile free.
+  clip-path: $tile-outline;
 
   opacity: 0;
   transition: .2s opacity;
@@ -42,6 +55,34 @@
 
   z-index: 3;
   //rotate: 0;
+}
+
+.buttons {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  // All buttons on the middle hex; it is moved from there to a free one.
+  &.compact {
+    inset: 74px auto auto 86px;
+    width: 86px;
+    height: 100px;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 6px;
+
+    .move,
+    button {
+      position: static;
+      width: 32px;
+      margin: 0;
+      padding: 0;
+      font-size: 24px;
+      text-align: center;
+    }
+  }
 }
 
 .move {
@@ -133,8 +174,9 @@
   left: 0;
 
   svg {
+    display: block;
     width: 258px;
-    height: 249px;
+    height: 248px;
   }
 
 }

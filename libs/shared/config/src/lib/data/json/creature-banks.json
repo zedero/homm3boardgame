@@ -1,33 +1,45 @@
 {
   "CREATURE_BANKS": {
+    "CB12": {
+      "id": "CB12",
+      "img": "assets/map-editor/creature-banks/CB12.png",
+      "desc": "Dragon Utopia",
+      "amount": 2
+    },
+    "CB9": {
+      "id": "CB9",
+      "img": "assets/map-editor/creature-banks/CB9.png",
+      "desc": "Crypt",
+      "amount": 2
+    },
+    "CB10": {
+      "id": "CB10",
+      "img": "assets/map-editor/creature-banks/CB10.png",
+      "desc": "Imp Cache",
+      "amount": 2
+    },
+    "CB11": {
+      "id": "CB11",
+      "img": "assets/map-editor/creature-banks/CB11.png",
+      "desc": "Cyclops Stockpile",
+      "amount": 2
+    },
     "CB1": {
       "id": "CB1",
       "img": "assets/map-editor/creature-banks/CB1.png",
       "desc": "Derelict Ship",
       "amount": 2
     },
-    "CB2": {
-      "id": "CB2",
-      "img": "assets/map-editor/creature-banks/CB2.png",
-      "desc": "Pyramid",
-      "amount": 2
-    }
-  },
-  "UNFINISHED": {
-    "R1": {
-      "id": "R1",
-      "img": "assets/map-editor/creature-banks/R1.png",
-      "desc": "Random - Far"
-    },
-    "R2": {
-      "id": "R2",
-      "img": "assets/map-editor/creature-banks/R2.png",
-      "desc": "Random - Near"
-    },
     "CB3": {
       "id": "CB3",
       "img": "assets/map-editor/creature-banks/CB3.png",
       "desc": "Shipwreck",
+      "amount": 2
+    },
+    "CB2": {
+      "id": "CB2",
+      "img": "assets/map-editor/creature-banks/CB2.png",
+      "desc": "Pyramid",
       "amount": 2
     },
     "CB4": {
@@ -60,29 +72,15 @@
       "desc": "Naga Bank",
       "amount": 2
     },
-    "CB9": {
-      "id": "CB9",
-      "img": "assets/map-editor/creature-banks/CB9.png",
-      "desc": "Crypt",
-      "amount": 2
+    "R1": {
+      "id": "R1",
+      "img": "assets/map-editor/creature-banks/R1.png",
+      "desc": "Random Bank (II-III)"
     },
-    "CB10": {
-      "id": "CB10",
-      "img": "assets/map-editor/creature-banks/CB10.png",
-      "desc": "Imp Cache",
-      "amount": 2
-    },
-    "CB11": {
-      "id": "CB11",
-      "img": "assets/map-editor/creature-banks/CB11.png",
-      "desc": "Cyclops Stockpile",
-      "amount": 2
-    },
-    "CB12": {
-      "id": "CB12",
-      "img": "assets/map-editor/creature-banks/CB12.png",
-      "desc": "Dragon Utopia",
-      "amount": 2
+    "R2": {
+      "id": "R2",
+      "img": "assets/map-editor/creature-banks/R2.png",
+      "desc": "Random Bank (IV-V)"
     }
   }
 }

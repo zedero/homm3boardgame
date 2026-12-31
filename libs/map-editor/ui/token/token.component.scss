@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+.token-hex {
+  position: absolute;
+  width: 86px;
+  height: 100px;
+
+  // The images are drawn at 150px, this scales them to the height of one hex.
+  app-creature-bank,
+  app-map-location {
+    position: absolute;
+    top: -25px;
+    left: -32px;
+    transform: scale(calc(100 / 150));
+  }
+}

@@ -34,7 +34,7 @@ export class PlacedTilesEffects {
 }
 
 export const contentCropOptions = (node: HTMLElement): Options => {
-  const tiles = Array.from(node.querySelectorAll('.tile'));
+  const tiles = Array.from(node.querySelectorAll('.tile, .token-hex'));
   if (tiles.length === 0) {
     return {};
   }
@@ -56,6 +56,8 @@ export const contentCropOptions = (node: HTMLElement): Options => {
   );
 
   return {
+    // The buttons on a tile under the pointer are not part of the map.
+    filter: (element) => !element.classList?.contains('controls'),
     width: right - left,
     height: bottom - top,
     style: {

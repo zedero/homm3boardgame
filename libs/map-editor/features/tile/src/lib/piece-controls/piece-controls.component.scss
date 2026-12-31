@@ -1,0 +1,63 @@
+:host {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  &:hover .controls {
+    opacity: 1;
+  }
+}
+
+.controls {
+  position: absolute;
+  z-index: 3;
+  width: 86px;
+  height: 100px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  pointer-events: all;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 4px 10px;
+
+  opacity: 0;
+  transition: 0.2s opacity;
+
+  background-color: rgba(0, 0, 0, 0.35);
+  color: white;
+  font-size: 24px;
+
+  // It stays in the document, because the pointer that moves it is held by it.
+  &.moving {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.7);
+
+    > * {
+      opacity: 0;
+    }
+  }
+
+  button {
+    padding: 0 2px;
+    font-size: inherit;
+    background-color: transparent;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+.move {
+  width: 100%;
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}

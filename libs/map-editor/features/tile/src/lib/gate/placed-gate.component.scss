@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  // above the tiles, which come first, and below the tokens
+  z-index: 1;
+  pointer-events: none;
+}

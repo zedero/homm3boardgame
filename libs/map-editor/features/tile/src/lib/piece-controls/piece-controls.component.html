@@ -1,0 +1,15 @@
+@for (hex of hexes(); track $index) {
+  <div class="controls" [class.moving]="moving()" [style.left.px]="hex.x" [style.top.px]="hex.y">
+    <span cdkDragHandle class="move" title="Move" (pointerdown)="grab.emit($event)">
+      <i class="fa-solid fa-up-down-left-right"></i>
+    </span>
+    @if ($first) {
+      <button type="button" class="rotate-button" title="Rotate by 60°" (click)="turn.emit()">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+      <button type="button" class="delete-button" title="Delete (Del)" (click)="delete.emit()">
+        <i class="fa-regular fa-trash-can"></i>
+      </button>
+    }
+  </div>
+}

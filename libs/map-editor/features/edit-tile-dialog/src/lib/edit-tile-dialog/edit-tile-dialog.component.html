@@ -36,6 +36,9 @@
           </select>
         </div>
       }
+      <div class="setting">
+        <homm-button [disabled]="!gate()" (click)="placeGate()">Place Subterranean Gate</homm-button>
+      </div>
     </div>
   </div>
 </homm-dialog>

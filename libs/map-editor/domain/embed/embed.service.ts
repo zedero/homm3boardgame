@@ -115,8 +115,6 @@ export class EmbedService {
       }
       const blob = await htmlToImage.toBlob(node, {
         ...options,
-        // The buttons of a tile under the pointer are not part of the map.
-        filter: (element) => !element.classList?.contains('controls'),
         pixelRatio: Math.min(MAX_PIXEL_RATIO, maxWidth / options.width),
       });
       if (!blob) {

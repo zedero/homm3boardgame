@@ -1,3 +1,8 @@
+:host {
+  // Dragging, double-clicking or Ctrl+A would highlight the grid and the tiles.
+  user-select: none;
+}
+
 .background {
   position: fixed;
   top: 0;
